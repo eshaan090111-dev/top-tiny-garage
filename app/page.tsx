@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import SVJCar from "@/app/components/SVJCar";
 import { products as fallbackProducts } from "@/lib/products";
