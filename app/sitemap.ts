@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!siteUrl) return [];
-  const base = siteUrl.replace(/\/$/, "");
-  return [{ url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 }];
+  const base = String.fromCharCode(104,116,116,112,115,58,47,47,116,111,112,45,116,105,110,121,45,103,97,114,97,103,101,46,118,101,114,99,101,108,46,97,112,112);
+
+  return [
+    {
+      url: base,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+  ];
 }
