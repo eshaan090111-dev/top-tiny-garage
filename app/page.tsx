@@ -83,7 +83,7 @@ export default async function Home() {
                 {p.image ? <img src={p.image} alt={p.name} /> : <div className="photo-placeholder"><span>YOUR NEXT<br /><b>COLLECTIBLE.</b></span><small>PRODUCT PHOTO COMING SOON</small></div>}
                 <span className="visual-corner">↗</span>
               </div>
-              <div className="product-info"><div className="product-brand">{p.brand} <span> / {p.series || "COLLECTIBLE MODEL"}</span></div><div className="product-title-row"><h3>{p.name}</h3><strong>₹{Number(p.price).toLocaleString("en-IN")}</strong></div><p className="product-description">{p.description}</p><a className="product-link" href={productEnquiryUrl(p)} target="_blank" rel="noopener noreferrer"><span className="product-link-label">ASK MANISH ABOUT THIS CAR</span><span className="product-link-arrow">↗</span></a></div>
+              <div className="product-info"><div className="product-brand">{p.brand} <span> / {p.series || "COLLECTIBLE MODEL"}</span></div><div className="product-title-row"><h3><Link href={`/products/${p.id}`}>{p.name}</Link></h3><strong>₹{Number(p.price).toLocaleString("en-IN")}</strong></div><p className="product-description">{p.description}</p><a className="product-link" href={productEnquiryUrl(p)} target="_blank" rel="noopener noreferrer"><span className="product-link-label">ASK MANISH ABOUT THIS CAR</span><span className="product-link-arrow">↗</span></a></div>
             </article>
           ))}
         </div>

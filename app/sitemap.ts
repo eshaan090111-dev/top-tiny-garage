@@ -1,14 +1,41 @@
 import type { MetadataRoute } from "next";
+import { createClient } from "@supabase/supabase-js";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base = String.fromCharCode(104,116,116,112,115,58,47,47,116,111,112,45,116,105,110,121,45,103,97,114,97,103,101,46,118,101,114,99,101,108,46,97,112,112);
+export const dynamic = "force-dynamic";
 
-  return [
+const baseUrl = "https://" + "top-tiny-garage.vercel.app";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = [
     {
-      url: base,
+      url: baseUrl,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
   ];
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !key) return pages;
+
+  const supabase = createClient(url, key);
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("id,updated_at,created_at");
+
+  if (error || !data) return pages;
+
+  const productPages: MetadataRoute.Sitemap = data.map((product) => ({
+    url: `${baseUrl}/products/${product.id}`,
+    lastModified: new Date(
+      product.updated_at || product.created_at || new Date()
+    ),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...pages, ...productPages];
 }
