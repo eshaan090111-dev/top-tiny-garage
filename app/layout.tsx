@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/ttg-svj-hero.jpg",
-        width: 1200,
-        height: 1200,
+        width: 1185,
+        height: 488,
         alt: "Top Tiny Garage diecast car collection",
       },
     ],

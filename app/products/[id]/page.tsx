@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="product-detail-grid">
           <div className="product-detail-image">
             {product.image_url ? (
-              <img src={product.image_url} alt={product.name} />
+              <img src={product.image_url} alt={`${product.name} diecast car by ${product.brand} at Top Tiny Garage`} />
             ) : (
               <div className="product-detail-placeholder">
                 <span>YOUR NEXT</span>
