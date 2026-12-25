@@ -45,7 +45,7 @@ export default async function Home() {
       <div className="announcement"><span className="announcement-dot" /> A LITTLE GARAGE FOR BIG-TIME CAR PEOPLE <span className="announcement-city">BENGALURU · INDIA</span></div>
       <header className="site-header">
         <Link href="/" className="brand-lockup" aria-label="Top Tiny Garage home">
-          <span className="brand-name brand-wordmark">TOP TINY <b>GARAGE</b><small>SMALL CARS. BIG DREAMS.</small></span>
+          <img className="site-logo" src="/top-tiny-garage-logo.png" alt="Top Tiny Garage — Small Cars. Big Dreams." />
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#collection">Collection</a><a href="#inside-garage">The garage</a><a href="#story">Our story</a>
@@ -98,7 +98,7 @@ export default async function Home() {
 
       <section className="community-band"><div><p className="section-kicker">YOUR PEOPLE. YOUR PASSION.</p><h2>THE GARAGE IS<br /><em>BETTER TOGETHER.</em></h2></div><a className="button-primary" href={whatsappCommunity} target="_blank" rel="noreferrer">Join our WhatsApp community <span>↗</span></a></section>
 
-      <footer className="site-footer"><Link href="/" className="footer-brand"><span className="footer-monogram">TTG</span> TOP TINY <b>GARAGE</b></Link><span>SMALL CARS. BIG DREAMS.</span><span>© {new Date().getFullYear()} TOP TINY GARAGE · BENGALURU, INDIA</span></footer>
+      <footer className="site-footer"><Link href="/" className="footer-brand"><img className="footer-logo" src="/top-tiny-garage-logo.png" alt="Top Tiny Garage" /></Link><span>SMALL CARS. BIG DREAMS.</span><span>© {new Date().getFullYear()} TOP TINY GARAGE · BENGALURU, INDIA</span></footer>
     </main>
   );
 }
