@@ -41,29 +41,57 @@ export default async function Home() {
   const products = await getProducts();
   return (
     <main>
-      <div className="announcement"><span className="announcement-dot" /> A LITTLE GARAGE FOR BIG-TIME CAR PEOPLE <span className="announcement-city">BENGALURU · INDIA</span></div>
+      <div className="announcement">
+        <span className="announcement-dot" />
+        A LITTLE GARAGE FOR BIG-TIME CAR PEOPLE
+        <span className="announcement-city">BENGALURU · INDIA</span>
+      </div>
+
       <header className="site-header">
         <Link href="/" className="brand-lockup" aria-label="Top Tiny Garage home">
-          <img className="site-logo" src="/top-tiny-garage-logo.png" alt="Top Tiny Garage — Small Cars. Big Dreams." />
+          <img className="site-logo" src="/top-tiny-garage-logo.png" alt="Top Tiny Garage" />
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
-          <a href="#collection">Collection</a><a href="#inside-garage">The garage</a><a href="#story">Our story</a>
+          <a href="#collection">Collection</a>
+          <a href="#inside-garage">The garage</a>
+          <a href="#story">Our story</a>
         </nav>
-        <a className="header-cta" href={whatsappCommunity} target="_blank" rel="noreferrer">Join the community <span>↗</span></a>
+        <a className="header-cta" href={whatsappCommunity} target="_blank" rel="noreferrer">
+          Join the community <span>↗</span>
+        </a>
       </header>
 
-      <section className="hero">
+      <section className="hero hero-real">
         <div className="hero-copy">
           <p className="section-kicker"><span>01</span> THE DIECAST DESTINATION</p>
           <h1>SMALL CARS.<br /><em>BIG</em> <span>ENERGY.</span></h1>
-          <p className="hero-description">Real automotive legends. Pocket-sized icons. A growing garage for collectors, curious minds and everyone who loves the details.</p>
-          <div className="hero-actions"><a className="button-primary" href="#collection">Explore the collection <span>→</span></a><a className="text-link" href={productEnquiryUrl({ name: "a car from the collection", price: 0 })} target="_blank" rel="noopener noreferrer">Ask Manish a question <span>↗</span></a></div>
+          <p className="hero-description">
+            Real automotive legends. Pocket-sized icons. A growing garage for collectors, curious minds and everyone who loves the details.
+          </p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#collection">
+              Explore the collection <span>→</span>
+            </a>
+            <a className="text-link"
+              href={productEnquiryUrl({ name: "a car from the collection", price: 0 })}
+              target="_blank" rel="noopener noreferrer">
+              Ask Manish a question <span>↗</span>
+            </a>
+          </div>
           <div className="hero-footnote"><span className="mini-line" /> COLLECT WHAT MOVES YOU.</div>
-          <div className="hero-trust-row"><span><b>01</b> CURATED DIECAST</span><span><b>02</b> DIRECT WHATSAPP ENQUIRY</span><span><b>03</b> BENGALURU BASED</span></div>
+          <div className="hero-trust-row">
+            <span><b>01</b> CURATED DIECAST</span>
+            <span><b>02</b> DIRECT WHATSAPP ENQUIRY</span>
+            <span><b>03</b> BENGALURU BASED</span>
+          </div>
         </div>
-        <div className="hero-art hero-logo-showcase" aria-label="Top Tiny Garage brand logo">
-          <img className="hero-brand-logo" src="/top-tiny-garage-logo.png" alt="Top Tiny Garage — Small Cars. Big Dreams." />
-          <div className="hero-logo-caption">SMALL CARS. BIG DREAMS. <span>· BENGALURU, INDIA</span></div>
+
+        <div className="hero-real-visual" aria-label="Top Tiny Garage miniature car showroom">
+          <img src="/showroom-hero.png"
+            className="hero-real-image"
+            alt="Red miniature supercar in an illuminated collector's garage" />
+          <div className="hero-real-overlay" />
+          <div className="hero-real-stamp"><span>TTG / 001</span> THE COLLECTOR'S GARAGE</div>
         </div>
       </section>
 
