@@ -1,7 +1,6 @@
 export const dynamic = "force-dynamic";
 
 import Link from "next/link";
-import SVJCar from "@/app/components/SVJCar";
 import { products as fallbackProducts } from "@/lib/products";
 import { createClient } from "@supabase/supabase-js";
 
@@ -62,11 +61,9 @@ export default async function Home() {
           <div className="hero-footnote"><span className="mini-line" /> COLLECT WHAT MOVES YOU.</div>
           <div className="hero-trust-row"><span><b>01</b> CURATED DIECAST</span><span><b>02</b> DIRECT WHATSAPP ENQUIRY</span><span><b>03</b> BENGALURU BASED</span></div>
         </div>
-        <div className="hero-art svj-showcase" aria-label="Interactive Lamborghini SVJ showcase">
-          <div className="svj-topline"><span>TOP TINY GARAGE</span><span>01 / THE FEATURED MACHINE</span></div>
-          <div className="svj-light-sweep" />
-          <SVJCar />
-          <div className="svj-caption"><strong>BUILT TO BE COLLECTED.</strong><span>TOP TINY GARAGE · BENGALURU</span></div>
+        <div className="hero-art hero-logo-showcase" aria-label="Top Tiny Garage brand logo">
+          <img className="hero-brand-logo" src="/top-tiny-garage-logo.png" alt="Top Tiny Garage — Small Cars. Big Dreams." />
+          <div className="hero-logo-caption">SMALL CARS. BIG DREAMS. <span>· BENGALURU, INDIA</span></div>
         </div>
       </section>
 

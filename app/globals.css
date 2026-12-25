@@ -516,3 +516,62 @@ textarea::placeholder { color: #aeb4bd; opacity: 1; }
     height: 48px;
   }
 }
+
+
+/* Homepage hero: replace SVJ showcase with the brand logo */
+.hero-art.hero-logo-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px;
+  background: radial-gradient(ellipse at center, #25282d 0%, #101317 58%, #07090b 100%);
+}
+
+.hero-logo-showcase:before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #ffffff18;
+  pointer-events: none;
+}
+
+.hero-brand-logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  max-height: 370px;
+  object-fit: contain;
+}
+
+.hero-logo-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 22px;
+  left: 26px;
+  right: 26px;
+  text-align: center;
+  color: #f2f2ef;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.hero-logo-caption span {
+  color: #858c95;
+}
+
+@media (max-width: 640px) {
+  .hero-art.hero-logo-showcase {
+    height: 300px;
+    padding: 28px;
+  }
+  .hero-brand-logo {
+    max-height: 215px;
+  }
+  .hero-logo-caption {
+    bottom: 15px;
+    font-size: 7px;
+  }
+}
